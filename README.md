@@ -27,9 +27,9 @@ Browse what is trending today, search any film by title, explore genres and acto
 | --- | --- |
 | ![Search](docs/search.jpg) | ![Movie page](docs/details.jpg) |
 
-| Mobile search | Mobile movie page |
+| Actor page | Mobile |
 | --- | --- |
-| <img src="docs/mobile-search.jpg" width="260" alt="Mobile search"> | <img src="docs/mobile-details.jpg" width="260" alt="Mobile movie page"> |
+| ![Actor page](docs/actor.jpg) | <img src="docs/mobile-search.jpg" width="200" alt="Mobile search"> <img src="docs/mobile-details.jpg" width="200" alt="Mobile movie page"> |
 
 ## Tech stack
 
