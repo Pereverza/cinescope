@@ -1,43 +1,59 @@
-import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { fetchTrendingMovies } from "../../api/tmdb-api.js";
+import useFetch from "../../hooks/useFetch";
 import MovieList from "../../components/MovieList/MovieList";
-import { useLocation } from "react-router-dom";
 import Loader from "../../components/Loader/Loader";
 import s from "./HomePage.module.css";
 
 function HomePage() {
-  const [movies, setMovies] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
-
   const location = useLocation();
+  const { data, isLoading, error } = useFetch(fetchTrendingMovies, []);
 
-  useEffect(() => {
-    const loadTrending = async () => {
-      try {
-        setIsLoading(true);
-        const data = await fetchTrendingMovies();
-        setMovies(data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setIsLoading(false);
+  const movies = data ?? [];
+  const [featured] = movies;
+
+  const heroStyle = featured?.backdrop_path
+    ? {
+        backgroundImage: `url(https://image.tmdb.org/t/p/w1280${featured.backdrop_path})`,
       }
-    };
-    loadTrending();
-  }, []);
+    : undefined;
 
   return (
-    <section>
-      <div className="container">
-        {isLoading && <Loader />}
-        {!isLoading && !error && movies.length === 0 && (
-          <p>No trending movies</p>
-        )}
-        <h2 className={s.title}>Trending today</h2>
-        <MovieList movies={movies} location={location} />
-      </div>
-    </section>
+    <>
+      {featured && (
+        <section className={s.hero} style={heroStyle}>
+          <div className={`container ${s.heroContent}`}>
+            <span className={s.badge}>#1 trending today</span>
+            <h1 className={s.heroTitle}>{featured.title}</h1>
+            <p className={s.heroText}>{featured.overview}</p>
+            <div className={s.heroActions}>
+              <Link
+                to={`/movies/${featured.id}`}
+                state={{ from: location }}
+                className={s.primaryBtn}
+              >
+                View details
+              </Link>
+              <Link to="/movies" className={s.ghostBtn}>
+                Search movies
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={s.section}>
+        <div className="container">
+          <h2 className={s.title}>Trending today</h2>
+          {isLoading && <Loader />}
+          {error && <p className={s.message}>Could not load movies. {error}</p>}
+          {!isLoading && !error && movies.length === 0 && (
+            <p className={s.message}>No trending movies right now.</p>
+          )}
+          <MovieList movies={movies} location={location} />
+        </div>
+      </section>
+    </>
   );
 }
 

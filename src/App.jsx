@@ -18,7 +18,7 @@ function App() {
   return (
     <>
       <Navigation />
-      <main style={{ padding: "20px" }}>
+      <main>
         <Suspense fallback={<Loader />}>
           <Routes>
             <Route path="/" element={<HomePage />} />

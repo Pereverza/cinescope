@@ -1,38 +1,43 @@
 .container {
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 
 .review {
-  background-color: rgba(255, 255, 255, 0.08);
-  padding: 16px 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s;
   max-width: 900px;
-}
-
-.review:hover {
-  transform: scale(1.01);
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .author {
   margin-bottom: 10px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #1202f4;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .text {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #212223;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #cfd4e6;
   white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.message {
+  padding: 24px 0;
+  color: var(--muted);
 }

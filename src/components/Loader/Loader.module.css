@@ -1,18 +1,16 @@
 .loader {
-  margin: 40px auto;
-  border: 5px solid #f3f3f3;
-  border-top: 5px solid #3498db;
+  margin: 48px auto;
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--accent);
   border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  animation: spin 1s linear infinite;
+  font-size: 0;
+  animation: spin 0.9s linear infinite;
 }
 
 @keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
+  to {
     transform: rotate(360deg);
   }
 }

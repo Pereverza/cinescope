@@ -1,90 +1,184 @@
-.container {
-  padding: 24px;
-  color: #111;
+.page {
+  position: relative;
+  padding: 32px 0 72px;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+}
+
+.inner {
+  position: relative;
 }
 
 .goBack {
-  display: inline-block;
-  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
   padding: 10px 18px;
-  background-color: #4969eb;
-  color: #efebeb;
-  font-weight: 600;
-  font-size: 16px;
-  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Тінь для об’єму */
-  transition: all 0.3s ease;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s;
 }
 
 .goBack:hover {
-  font-size: larger;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .details {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-.poster {
-  width: 250px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.content {
-  max-width: 600px;
-}
-
-.title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: rgb(16, 16, 17);
-}
-
-.overview {
-  margin: 16px 0;
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.rating {
-  font-weight: bold;
-  font-size: 26px;
-  color: #f50404;
-}
-
-.additional {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: start;
   margin-top: 32px;
 }
 
-.additional h3 {
-  margin-bottom: 12px;
-  font-size: 20px;
+.poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.additional ul {
-  list-style: none;
-  padding: 0;
+.noPoster {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.info {
+  padding-top: 12px;
+}
+
+.title {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+}
+
+.year {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tagline {
+  margin-top: 12px;
+  font-style: italic;
+  color: #cfd4e6;
+}
+
+.meta {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--muted);
 }
 
-.additional li a {
-  text-decoration: none;
+.score {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #0b0d17;
+  background: var(--accent);
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genre {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
   font-weight: 600;
-  font-size: 20px;
-  color: #0a0a0a;
-  transition: color 0.3s, background-color 0.3s;
-  padding: 6px 10px;
-  border-radius: 6px;
+  background: rgba(139, 123, 255, 0.16);
+  border: 1px solid rgba(139, 123, 255, 0.4);
 }
 
-.additional li a:hover {
-  color: #1e90ff;
-  background-color: rgba(255, 255, 150, 0.3);
-  text-decoration: underline;
+.subheading {
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.overview {
+  max-width: 720px;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #cfd4e6;
+}
+
+.additional {
+  margin-top: 56px;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tabActive,
+.tabActive:hover {
+  color: #0b0d17;
+  background: var(--accent);
+}
+
+.message {
+  margin-top: 32px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .details {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .poster {
+    max-width: 240px;
+  }
 }

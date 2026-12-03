@@ -1,24 +1,28 @@
-import { NavLink } from "react-router-dom";
-import styles from "./Navigation.module.css";
+import { NavLink, Link } from "react-router-dom";
 import s from "./Navigation.module.css";
+
+const linkClass = ({ isActive }) =>
+  isActive ? `${s.link} ${s.active}` : s.link;
 
 function Navigation() {
   return (
     <header className={s.header}>
-      <nav className={s.nav}>
-        <NavLink
-          to="/"
-          className={({ isActive }) => (isActive ? styles.active : styles.link)}
-        >
-          Home
-        </NavLink>
-        <NavLink
-          to="/movies"
-          className={({ isActive }) => (isActive ? styles.active : styles.link)}
-        >
-          Movies
-        </NavLink>
-      </nav>
+      <div className={`container ${s.inner}`}>
+        <Link to="/" className={s.logo}>
+          <span className={s.logoMark}>▶</span>
+          <span>
+            Cine<span className={s.logoAccent}>Scope</span>
+          </span>
+        </Link>
+        <nav className={s.nav}>
+          <NavLink to="/" end className={linkClass}>
+            Home
+          </NavLink>
+          <NavLink to="/movies" className={linkClass}>
+            Search
+          </NavLink>
+        </nav>
+      </div>
     </header>
   );
 }

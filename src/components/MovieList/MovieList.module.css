@@ -1,27 +1,83 @@
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 28px 20px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  justify-items: center;
 }
 
-.item {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  padding: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease;
+.card {
+  display: block;
+  text-decoration: none;
 }
 
-.item:hover {
-  transform: scale(1.03);
+.posterWrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .posterWrap,
+.card:focus-visible .posterWrap {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--accent);
 }
 
 .poster {
   width: 100%;
-  height: auto;
-  border-radius: 10px;
+  height: 100%;
   object-fit: cover;
+}
+
+.noPoster {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+}
+
+.rating {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(11, 13, 23, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.title {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.year {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 14px;
+  }
 }
