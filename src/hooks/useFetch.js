@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getErrorMessage, isCanceled } from "../api/tmdb-api";
+import { getErrorMessage, isCanceled } from "@/api";
 
 /**
  * Runs `fetcher(signal)` whenever `deps` change.

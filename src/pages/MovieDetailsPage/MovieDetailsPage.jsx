@@ -1,12 +1,12 @@
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
 import { useEffect } from "react";
-import { fetchMovieDetails } from "../../api/tmdb-api.js";
-import useFetch from "../../hooks/useFetch";
-import Loader from "../../components/Loader/Loader";
+import { fetchMovieDetails } from "@/api";
+import useFetch from "@/hooks/useFetch";
+import Loader from "@/components/Loader/Loader";
+import { IMAGE_SIZE } from "@/constants/tmdb";
+import { getImageUrl } from "@/utils/image";
+import { formatRuntime, getYear } from "@/utils/format";
 import s from "./MovieDetailsPage.module.css";
-
-const formatRuntime = (minutes) =>
-  minutes ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : null;
 
 const tabClass = ({ isActive }) => (isActive ? `${s.tab} ${s.tabActive}` : s.tab);
 
@@ -34,7 +34,7 @@ function MovieDetailsPage() {
         <div
           className={s.backdrop}
           style={{
-            backgroundImage: `url(https://image.tmdb.org/t/p/w1280${movie.backdrop_path})`,
+            backgroundImage: `url(${getImageUrl(movie.backdrop_path, IMAGE_SIZE.backdrop)})`,
           }}
           aria-hidden="true"
         />
@@ -54,7 +54,7 @@ function MovieDetailsPage() {
               {movie.poster_path ? (
                 <img
                   className={s.poster}
-                  src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                  src={getImageUrl(movie.poster_path, IMAGE_SIZE.poster)}
                   alt={`${movie.title} poster`}
                 />
               ) : (
@@ -65,7 +65,7 @@ function MovieDetailsPage() {
                 <h1 className={s.title}>
                   {movie.title}
                   {movie.release_date && (
-                    <span className={s.year}> ({movie.release_date.slice(0, 4)})</span>
+                    <span className={s.year}> ({getYear(movie.release_date)})</span>
                   )}
                 </h1>
 
@@ -84,8 +84,14 @@ function MovieDetailsPage() {
                 {movie.genres?.length > 0 && (
                   <ul className={s.genres}>
                     {movie.genres.map(({ id, name }) => (
-                      <li key={id} className={s.genre}>
-                        {name}
+                      <li key={id}>
+                        <Link
+                          to={`/genre/${id}`}
+                          state={{ from: location }}
+                          className={s.genre}
+                        >
+                          {name}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -105,6 +111,9 @@ function MovieDetailsPage() {
                 </NavLink>
                 <NavLink to="reviews" state={{ from: goBackLink }} className={tabClass}>
                   Reviews
+                </NavLink>
+                <NavLink to="comments" state={{ from: goBackLink }} className={tabClass}>
+                  Comments
                 </NavLink>
               </nav>
               <Outlet />

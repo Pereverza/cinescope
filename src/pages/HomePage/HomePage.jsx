@@ -1,20 +1,28 @@
 import { Link, useLocation } from "react-router-dom";
-import { fetchTrendingMovies } from "../../api/tmdb-api.js";
-import useFetch from "../../hooks/useFetch";
-import MovieList from "../../components/MovieList/MovieList";
-import Loader from "../../components/Loader/Loader";
+import { fetchTrendingMovies } from "@/api";
+import usePaginatedFetch from "@/hooks/usePaginatedFetch";
+import MovieList from "@/components/MovieList/MovieList";
+import LoadMore from "@/components/LoadMore/LoadMore";
+import Loader from "@/components/Loader/Loader";
+import { IMAGE_SIZE } from "@/constants/tmdb";
+import { getImageUrl } from "@/utils/image";
 import s from "./HomePage.module.css";
 
 function HomePage() {
   const location = useLocation();
-  const { data, isLoading, error } = useFetch(fetchTrendingMovies, []);
+  const {
+    items: movies,
+    isLoading,
+    error,
+    canLoadMore,
+    loadMore,
+  } = usePaginatedFetch(fetchTrendingMovies, "trending");
 
-  const movies = data ?? [];
   const [featured] = movies;
 
   const heroStyle = featured?.backdrop_path
     ? {
-        backgroundImage: `url(https://image.tmdb.org/t/p/w1280${featured.backdrop_path})`,
+        backgroundImage: `url(${getImageUrl(featured.backdrop_path, IMAGE_SIZE.backdrop)})`,
       }
     : undefined;
 
@@ -45,12 +53,13 @@ function HomePage() {
       <section className={s.section}>
         <div className="container">
           <h2 className={s.title}>Trending today</h2>
-          {isLoading && <Loader />}
           {error && <p className={s.message}>Could not load movies. {error}</p>}
           {!isLoading && !error && movies.length === 0 && (
             <p className={s.message}>No trending movies right now.</p>
           )}
           <MovieList movies={movies} location={location} />
+          {isLoading && <Loader />}
+          <LoadMore canLoadMore={canLoadMore} onLoadMore={loadMore} />
         </div>
       </section>
     </>

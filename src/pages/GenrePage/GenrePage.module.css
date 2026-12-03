@@ -1,0 +1,30 @@
+.section {
+  padding: 32px 0 72px;
+}
+
+.label {
+  margin-top: 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.heading {
+  margin-top: 6px;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.count {
+  margin: 8px 0 28px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.message {
+  margin: 24px 0;
+  color: var(--muted);
+}

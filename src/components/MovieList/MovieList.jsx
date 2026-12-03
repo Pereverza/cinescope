@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import { IMAGE_SIZE } from "@/constants/tmdb";
+import { getImageUrl } from "@/utils/image";
+import { getYear } from "@/utils/format";
 import s from "./MovieList.module.css";
-
-const year = (date) => (date ? date.slice(0, 4) : "—");
 
 function MovieList({ movies, location }) {
   return (
@@ -17,7 +18,7 @@ function MovieList({ movies, location }) {
               {movie.poster_path ? (
                 <img
                   className={s.poster}
-                  src={`https://image.tmdb.org/t/p/w342${movie.poster_path}`}
+                  src={getImageUrl(movie.poster_path, IMAGE_SIZE.posterSmall)}
                   alt={movie.title}
                   loading="lazy"
                 />
@@ -31,7 +32,7 @@ function MovieList({ movies, location }) {
               )}
             </div>
             <h3 className={s.title}>{movie.title}</h3>
-            <p className={s.year}>{year(movie.release_date)}</p>
+            <p className={s.year}>{getYear(movie.release_date)}</p>
           </Link>
         </li>
       ))}

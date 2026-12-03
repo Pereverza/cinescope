@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
-import { fetchMovieReviews } from "../../api/tmdb-api";
-import useFetch from "../../hooks/useFetch";
-import Loader from "../Loader/Loader";
+import { fetchMovieReviews } from "@/api";
+import useFetch from "@/hooks/useFetch";
+import Loader from "@/components/Loader/Loader";
 import s from "./MovieReviews.module.css";
 
 function MovieReviews() {

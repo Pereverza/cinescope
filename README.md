@@ -1,24 +1,27 @@
 # CineScope — Movie Search
 
 A dark, responsive movie discovery app built with **React** and the **TMDB API**.
-Browse what is trending today, search any film by title, open a movie page with its cast and reviews, and jump back to exactly where you were.
+Browse what is trending today, search any film by title, explore genres and actors, read cast and reviews, and leave comments.
 
-**Live demo:** https://goit-react-hw-05-alpha-swart.vercel.app
+**Live:** https://goit-react-hw-05-alpha-swart.vercel.app
 
 ![Home page](docs/home.jpg)
 
 ## Features
 
 - **Trending today** — a hero banner with the #1 movie plus a grid of today's trending films.
-- **Search** with suggestion chips, results counter and a **Load more** button (pagination).
-- **Movie page** — backdrop, poster, rating, runtime, genres and overview.
-- **Cast and Reviews tabs** — nested routes that load their own data.
-- **Remembers where you came from** — the "Back" button returns to the exact search or page.
+- **Search** with suggestion chips and a results counter.
+- **Infinite scroll** on the home page, in search, and on genre and actor pages — the next pages load automatically (a "Load more" button stays as a fallback for keyboard users).
+- **Movie page** — large poster, backdrop, rating, runtime, genres and overview.
+- **Clickable genres** — open a list of the most popular movies in that genre.
+- **Clickable cast** — open an actor page with a photo, short biography and all their movies.
+- **Cast, Reviews and Comments tabs** — nested routes that load their own data.
+- **Comments form** — validation, character counter, delete; comments are saved in the browser (`localStorage`) because the app has no backend.
+- **Remembers where you came from** — the "Back" button returns to the exact page you left.
 - **Shareable URLs** — the search query lives in the URL (`/movies?query=dune`).
-- **Loading, empty and error states** with friendly messages (not found, network error, rejected request).
-- **Safe data fetching** — requests are cancelled when you navigate away, so a slow response can never replace a newer one.
-- **Responsive** design (checked at 390 px: no horizontal scroll) and lazy-loaded images.
-- **Code splitting** — every page is loaded on demand with `React.lazy`.
+- **Loading, empty and error states** with friendly messages.
+- **Safe data fetching** — requests are cancelled when you navigate away, so a slow response never replaces a newer one.
+- **Responsive** layout and lazy-loaded images, code splitting with `React.lazy`.
 
 | Search | Movie page |
 | --- | --- |
@@ -35,23 +38,30 @@ Browse what is trending today, search any film by title, open a movie page with 
 - Axios with request cancellation (`AbortController`)
 - CSS Modules, Manrope font
 - [TMDB API](https://developer.themoviedb.org/docs)
-- Deployed on Vercel (SPA rewrite in `vercel.json`)
 
 ## Project structure
 
 ```
 src/
-  api/tmdb-api.js        API client and error messages
-  hooks/useFetch.js      data fetching with cancellation and error handling
-  components/            Navigation, MovieList, MovieCast, MovieReviews, Loader
-  pages/                 HomePage, MoviesPage, MovieDetailsPage, NotFoundPage
+  api/             TMDB client, split by resource (movies, genres, people)
+  components/      shared UI: BackLink, Loader, LoadMore, MovieList, Navigation
+  constants/       TMDB image settings, search suggestions
+  features/
+    movie-details/ MovieCast, MovieReviews, MovieComments
+  hooks/           useFetch, usePaginatedFetch
+  pages/           HomePage, MoviesPage, MovieDetailsPage, GenrePage, PersonPage, NotFoundPage
+  services/        commentsStorage (saving comments in the browser)
+  styles/          global styles
+  utils/           format, image and storage helpers
 ```
+
+Imports use the `@/` alias for `src/` (for example `import { fetchGenres } from "@/api"`).
 
 ## Getting started
 
 ```bash
-git clone https://github.com/Pereverza/goit-react-hw-05.git
-cd goit-react-hw-05
+git clone <repository-url>
+cd cinescope
 npm install
 npm run dev
 ```
@@ -60,6 +70,6 @@ Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 
 ## Notes
 
-The app uses a TMDB **read-only** access token. For your own deployment, create a free TMDB key and keep it in an environment variable instead of the source code.
+The app uses a TMDB **read-only** access token (see `src/api/client.js`). For your own deployment, create a free TMDB key and keep it in an environment variable instead of the source code.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.

@@ -1,0 +1,22 @@
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.button {
+  padding: 14px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
